@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Shop - Cart</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">🛍️ Shop</div>
+    <div>
+      <span id="welcomeMsg"></span>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0;">Your Cart</h2>
+        <button class="btn danger" id="clearCartBtn">Clear Cart</button>
+      </div>
+      <p id="msg" class="error"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartTableBody"></tbody>
+      </table>
+      <div class="total-price">Total:<span id="totalPrice">0.00</span>/-</div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

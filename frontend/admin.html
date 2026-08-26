@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Shop - Admin</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">🛠️ Admin Panel</div>
+    <div>
+      <span id="welcomeMsg"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2 id="formTitle">Add Product</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="name" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" id="price" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="category" />
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="stock" min="0" value="0" />
+        </div>
+        <button class="btn" type="submit" id="submitBtn">Add Product</button>
+        <button class="btn secondary" type="button" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+        <p id="formMsg" class="error"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0;">All Products</h2>
+        <select id="sortSelect">
+          <option value="newest">Newest</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="name_asc">Name: A-Z</option>
+          <option value="name_desc">Name: Z-A</option>
+          <option value="stock_asc">Stock: Low to High</option>
+          <option value="stock_desc">Stock: High to Low</option>
+        </select>
+      </div>
+      <p id="listMsg" class="error"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
